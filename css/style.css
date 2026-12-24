@@ -45,19 +45,27 @@ a { color: inherit; text-decoration: none; }
   flex-direction: row;
   justify-content: flex-start;
   align-items: center;
-  gap: 28px;
+  gap: 48px;
 }
 .zona-logo {
   width: auto;
+  flex: 0 0 320px;
+  min-width: 320px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   margin-right: 0;
 }
+.zona-logo a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
 .zona-logo .logo {
-  height: 70px;
-  width: auto;
-  max-width: 100%;
+  width: 320px;
+  max-width: 320px;
+  height: auto;
+  max-height: 116px;
   object-fit: contain;
   background: transparent;
   padding: 0;
@@ -67,7 +75,8 @@ a { color: inherit; text-decoration: none; }
 
 /* Barra píldora alargada que ocupa todo el espacio junto al logo */
 .menu-principal {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   width: auto;
   display: flex;
   align-items: center;
@@ -281,6 +290,21 @@ a { color: inherit; text-decoration: none; }
 .whatsapp-flotante:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 14px 28px rgba(37, 211, 102, 0.45); }
 .whatsapp-flotante svg { width: 32px; height: 32px; }
 
+/* Escritorio: logo grande y bien separado de la barra */
+@media (min-width: 769px) {
+  .contenedor-encabezado { gap: 48px; }
+  .zona-logo { flex: 0 0 320px; width: 320px; min-width: 320px; }
+  .zona-logo .logo,
+  .zona-logo img {
+    width: 320px !important;
+    max-width: 320px !important;
+    height: auto !important;
+    max-height: 116px !important;
+    object-fit: contain;
+  }
+  .menu-principal { flex: 1 1 auto; min-width: 0; }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .contenido-interno .tarjetas-servicios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -288,16 +312,17 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 900px) {
   .encabezado { padding: 10px 16px; }
-  .zona-logo .logo { height: 50px; }
+  .zona-logo { flex: 0 0 auto; min-width: 0; width: auto; }
+  .zona-logo .logo { width: 185px; height: auto; max-height: 64px; }
   .carrusel-contenedor { height: 340px; }
 }
 
 @media (max-width: 768px) {
   .encabezado { padding: 10px 14px; width: 100%; }
-  .contenedor-encabezado { justify-content: space-between; gap: 10px; width: 100%; }
-  .zona-logo { min-width: 0; flex: 0 1 auto; }
+  .contenedor-encabezado { justify-content: space-between; gap: 14px; width: 100%; }
+  .zona-logo { min-width: 0; flex: 0 1 auto; width: auto; }
   .zona-logo .logo,
-  .zona-logo img { height: 46px; max-width: 170px; width: auto; }
+  .zona-logo img { width: auto !important; max-width: 210px !important; height: 54px !important; }
   .boton-menu {
     display: flex;
     flex-direction: column;
